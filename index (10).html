@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ماجراجویی در شهر تندرستی</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#17324d;--pri:#12a5a0;--pop:#ff6b6b;--sun:#ffc93c;--vio:#7b5cff}
+html,body{margin:0;overflow-x:hidden}
+body{font-family:Vazirmatn,Vazir,IRANSans,"Noto Sans Arabic",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(#bfe9ff,#fff3c4) fixed;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:640px;margin:auto;padding:10px 12px 28px}
+button{font-family:inherit;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.top>span{display:flex;gap:6px}
+.ic{border:0;background:#fff;border-radius:14px;width:44px;height:44px;font-size:21px;box-shadow:0 3px 0 #17324d22}
+.sc{background:var(--sun);padding:8px 14px;border-radius:20px;font-size:15px}
+.card{background:#fff;border-radius:26px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #17324d14}
+.c{text-align:center}.big{font-size:64px}
+h1{font-size:25px;margin:12px 0 8px;text-align:center}
+h2{font-size:19px;margin:6px 0 12px;line-height:1.8}
+.sm{font-size:13px;opacity:.8;margin:6px 0}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:14px;margin:12px 0 0;font-weight:700;font-size:17px;background:var(--pri);color:#fff;box-shadow:0 4px 0 #0b6b68}
+.btn.alt{background:var(--vio);box-shadow:0 4px 0 #4a34c4}
+.btn.warn{background:#fff;color:#b33;box-shadow:inset 0 0 0 2px #b33}
+.grid,.map,.meds,.ach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{border:0;border-radius:22px;padding:14px 8px;background:var(--c);color:#fff;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 #0003;min-height:112px}
+.sec b{font-size:34px}.sec small{background:#0004;border-radius:10px;padding:1px 9px}
+.hero{background:linear-gradient(#8fd8ff,#e3f8ff);border-radius:26px;padding:14px;text-align:center;font-size:42px;letter-spacing:6px}
+.bubble{background:#fff;border-radius:18px;padding:10px 12px;font-size:14px;letter-spacing:0;text-align:right;display:flex;gap:10px;align-items:center;margin-top:8px;line-height:1.8}
+.prog,.pg{height:14px;background:#17324d1f;border-radius:9px;overflow:hidden}
+.prog i,.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--pop),var(--sun));border-radius:9px;transition:width .5s}
+.opts{display:grid;gap:10px;margin-top:10px}.two{grid-template-columns:1fr 1fr}
+.opt{font-size:16px;text-align:right;padding:12px;border-radius:16px;border:2px solid #17324d24;background:#f4faff;color:var(--ink);line-height:1.8}
+.opt b{font-size:24px;margin-inline-end:6px;vertical-align:middle}
+.opt.ok{background:#c9f5d4;border-color:#2cae55}.opt.bad{background:#ffd9d9;border-color:#e55}.opt.on{background:#fff0b3;border-color:var(--sun)}
+.opt:disabled{color:var(--ink);opacity:1}
+#fb{margin-top:12px;line-height:1.9}
+.hint{font-size:18px;background:#fff7d6;border-radius:14px;padding:10px;text-align:center;line-height:1.8}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.lt{width:56px;height:62px;font-size:30px;font-weight:700;border-radius:16px;border:0;background:var(--vio);color:#fff;box-shadow:0 4px 0 #4a34c4;transition:transform .15s}
+.lt.on{background:var(--pop);transform:translateY(-8px)}
+ol{list-style:persian;padding-inline-start:30px;line-height:2}
+.pz{display:grid;direction:ltr;gap:3px;width:min(100%,340px);margin:12px auto}
+.pz button{aspect-ratio:1;border:0;border-radius:8px;padding:0;background-image:var(--u);background-color:#eee}
+.pz .on{outline:4px solid var(--pop);outline-offset:-4px}
+.pv{width:84px;border-radius:12px;display:block;margin:0 auto;box-shadow:0 3px 0 #0002}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lb{font-size:22px;font-weight:700;border:0;border-radius:18px;padding:10px 0;background:#e9efff;color:var(--ink);box-shadow:0 4px 0 #0002}
+.lb.d{background:#c9f5d4}.lb small{display:block;font-size:11px}
+.pl{border:0;border-radius:22px;padding:12px 6px;background:#d5d9de;color:var(--ink);filter:grayscale(.85);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700}
+.pl b{font-size:42px}.pl small{font-weight:400}
+.pl.ok{background:linear-gradient(#fff6b8,#c9f5d4);filter:none;box-shadow:0 0 18px #ffc93c}
+.md,.ac{border-radius:16px;padding:10px;text-align:center;background:#eee;filter:grayscale(1);opacity:.55;font-size:14px}
+.md.on,.ac.on{background:#fff3c4;filter:none;opacity:1}
+.md b,.ac b{display:block;font-size:32px}
+.fr{display:flex;gap:10px;justify-content:center;font-size:32px;flex-wrap:wrap}
+.shk{animation:sh .3s}@keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.cel{position:fixed;inset:0;z-index:50;background:radial-gradient(#ffe27a,#ff9a5a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#5a1d00;overflow:hidden}
+.cel>*:not(.rays){position:relative}
+.cel .btn{max-width:280px}
+.tro{font-size:120px;animation:pop 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 0 24px #fff)}
+.rays{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(#fff5 0 10deg,#0000 10deg 20deg);animation:sp 14s linear infinite}
+@keyframes pop{to{transform:scale(1.2) rotate(6deg)}}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tro,.rays,.shk{animation:none}}
+</style></head><body><div id="app"></div><canvas id="fx"></canvas>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- ذخیره‌سازی ---------- */
+let S,canSave=true;const K='tandorosti_v1';
+(function(){let raw=null;try{raw=localStorage.getItem(K)}catch(e){canSave=false}
+ try{S=JSON.parse(raw)}catch(e){S=null}
+ if(!S||typeof S!=='object'||!S.p||typeof S.p!=='object')S={p:{},snd:1,mus:1,tm:0,cel:0,seen:0};
+ Object.keys(S.p).forEach(k=>{if(!(S.p[k]>0&&S.p[k]<=10))delete S.p[k]})})();
+const save=()=>{if(canSave)try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+/* ---------- محتوا ---------- */
+const mc=(q,o,a,e)=>({k:'mc',q,o,a,e}),tf=(q,v,e)=>({k:'mc',q,o:['درست ✅','نادرست ❌'],a:v?0:1,e,ns:1}),
+wd=(w,h,e)=>({k:'w',w,h,e}),fd=(q,items)=>({k:'f',q,items}),st=(q,items,e)=>({k:'s',q,items,e}),
+od=(q,steps,e)=>({k:'o',q,steps,e}),pz=(n,pic)=>({k:'p',n,pic,q:'قطعه‌ها را جابه‌جا کن تا تصویر کامل شود',e:'تصویر کامل شد!'});
+const SEC=[
+{id:'w',i:'🔤',n:'جورچین کلمات',c:'#7b5cff',d:'حرف‌ها را جابه‌جا کن و کلمه‌ی درست را بساز.',tasks:[
+wd('مسواک','🪥 با آن دندان‌هایت را تمیز می‌کنی.','روزی دو بار مسواک بزن؛ صبح و شب.'),
+wd('صابون','🧼 با آب کف می‌کند و میکروب‌ها را می‌شوید.','دست‌ها را حدود ۲۰ ثانیه با آب و صابون بشوی.'),
+wd('ورزش','⚽ حرکت و بازی برای قوی‌شدن بدن.','کودکان حدود یک ساعت تحرک در روز لازم دارند.'),
+wd('سبزی','🥕 هویج، کاهو و خیار از این گروه‌اند.','سبزی‌ها ویتامین و فیبر دارند.'),
+wd('خواب','😴 شب‌ها بدن در آن استراحت می‌کند.','کودکان دبستانی حدود ۹ تا ۱۱ ساعت خواب لازم دارند.'),
+wd('قلب','❤️ در سینه‌ات می‌تپد و خون را می‌فرستد.','ورزش و غذای سالم از قلب مراقبت می‌کند.'),
+wd('زباله','🗑️ آن را باید در سطل مخصوص بیندازیم.','زباله‌ی جداشده به تمیزی محیط‌زیست کمک می‌کند.'),
+wd('دندان','🦷 با آن غذا را می‌جویی.','مسواک زدن و شیرینی‌ی کمتر، دندان‌ها را سالم نگه می‌دارد.')]},
+{id:'d',i:'🕵️',n:'کارآگاه بهداشت',c:'#ff8a3d',d:'در هر صحنه، رفتارهای نادرست را پیدا کن.',tasks:[
+fd('🏫 کلاس درس',[['🤧','عطسه‌کردن بدون گرفتن جلوی دهان',1,'هنگام عطسه جلوی دهان و بینی را با آرنج یا دستمال بگیر.'],['🧼','شستن دست‌ها قبل از غذا',0,'درست است؛ میکروب‌ها شسته می‌شوند.'],['🥤','نوشیدن از بطری دوستت',1,'ظرف مشترک میکروب‌ها را جابه‌جا می‌کند.'],['🗑️','انداختن دستمال در سطل',0,'درست است؛ کلاس تمیز می‌ماند.']]),
+fd('🍳 آشپزخانه',[['🍞','خوردن نانِ افتاده روی زمین',1,'غذای روی زمین میکروبی است.'],['🥗','شستن سبزی قبل از خوردن',0,'درست است؛ سبزی تمیز می‌شود.'],['🥩','گذاشتن گوشت خام کنار سالاد',1,'گوشت خام می‌تواند میکروب‌هایش را به سالاد برساند.'],['🧽','تمیزکردن میز بعد از غذا',0,'درست است؛ میز تمیز می‌ماند.']]),
+fd('🏠 اتاق من',[['🌙','بیدارماندن تا نیمه‌شب با تبلت',1,'خواب کافی برای رشد و تمرکز لازم است.'],['🪥','مسواک زدن قبل از خواب',0,'درست است؛ دندان‌ها سالم می‌مانند.'],['🍭','خوردن آب‌نبات زیاد در طول روز',1,'قند زیاد دندان‌ها را خراب می‌کند.'],['🪟','باز کردن پنجره برای هوای تازه',0,'درست است؛ هوای تازه خوب است.']]),
+fd('🌳 پارک',[['🍌','انداختن پوست موز روی زمین',1,'زباله را در سطل بینداز تا محیط تمیز بماند.'],['🧢','پوشیدن کلاه زیر آفتاب',0,'درست است؛ کلاه از سر محافظت می‌کند.'],['🐕','دست‌زدن به سگ ناشناس',1,'حیوان ناشناس ممکن است آزار بدهد؛ از او دور شو و به بزرگ‌ترها بگو.'],['💧','بردن بطری آب',0,'درست است؛ بدن آب لازم دارد.']])]},
+{id:'q',i:'🧠',n:'مسابقه‌ی سلامت',c:'#12a5a0',d:'پاسخ درست را انتخاب کن.',tasks:[
+mc('چند بار در روز باید مسواک بزنیم؟',['هیچ‌وقت','حداقل دو بار','فقط هفته‌ای یک بار','فقط وقتی دندان‌درد داریم'],1,'صبح و شب مسواک بزن تا دندان‌ها سالم بمانند.'),
+mc('کدام غذا به قوی‌شدن استخوان‌ها کمک می‌کند؟',['شیر و ماست','چیپس','آب‌نبات','نوشابه'],0,'لبنیات کلسیم دارد و برای استخوان و دندان خوب است.'),
+mc('بهترین نوشیدنی برای رفع تشنگی چیست؟',['نوشابه','آب','شربت خیلی شیرین','چای شیرین'],1,'آب بدون قند اضافه، بهترین انتخاب است.'),
+mc('دست‌ها را چه وقت باید بشوییم؟',['فقط روزهای عید','قبل از غذا و بعد از دستشویی','فقط شب‌ها','هیچ‌وقت'],1,'این دو زمان مهم‌ترین لحظه‌های شستن دست‌اند.'),
+mc('کدام کار به آرامش ذهن کمک می‌کند؟',['نگه‌داشتن همه‌ی ناراحتی‌ها در دل','حرف‌زدن با یک بزرگ‌تر مهربان','بیدارماندن شبانه','قهرکردن با همه'],1,'وقتی نگرانی‌هایت را می‌گویی، سبک‌تر می‌شوی.'),
+mc('چرا مسواک را با دیگران شریک نمی‌شویم؟',['میکروب‌ها منتقل می‌شوند','چون رنگش عوض می‌شود','دلیلی ندارد','چون مسواک خسته می‌شود'],0,'هر نفر باید مسواک مخصوص خودش را داشته باشد.'),
+mc('برای پیشگیری از سرماخوردگی چه چیزی مفید است؟',['شستن مرتب دست‌ها','تماس نزدیک با بیمار','کم‌خوابی','نخوردن میوه'],0,'شستن دست، مهم‌ترین راه جلوگیری از انتقال میکروب است.'),
+mc('هر چند وقت ناخن‌ها را کوتاه می‌کنیم؟',['سالی یک بار','وقتی بلند شدند، مثلاً هفته‌ای یک بار','هیچ‌وقت','با دندان می‌جویم'],1,'زیر ناخن بلند میکروب جمع می‌شود.')]},
+{id:'l',i:'🧪',n:'آزمایشگاه تندرستی',c:'#2d9cdb',d:'فعالیت‌ها را درست انجام بده.',tasks:[
+st('یک وعده‌ی سالم بساز: خوراکی‌های مناسب را انتخاب کن.',[['🥛','شیر',1],['🍎','سیب',1],['🥕','هویج',1],['🍟','چیپس',0],['🥤','نوشابه',0],['🍭','آب‌نبات',0]],'وعده‌ی سالم شامل لبنیات، میوه و سبزی است.'),
+od('مراحل شستن دست‌ها',['دست‌ها را با آب خیس کن','صابون بزن و کف کن','کف دست، پشت دست و لای انگشتان را بمال','دست‌ها را آبکشی کن','با دستمال تمیز خشک کن'],'شستن درست دست‌ها میکروب‌ها را از بین می‌برد.'),
+od('مراحل مسواک زدن',['کمی خمیردندان روی مسواک بگذار','بیرون دندان‌ها را مسواک بزن','داخل و سطح جویدن دندان‌ها را مسواک بزن','زبان را آرام تمیز کن','دهان را با آب بشوی'],'مسواک زدن کامل حدود دو دقیقه طول می‌کشد.'),
+st('عادت‌های سالم را انتخاب کن.',[['😴','خواب کافی',1],['🏃','بازی و ورزش',1],['📺','شش ساعت تماشای تلویزیون',0],['💧','نوشیدن آب',1],['🍬','شیرینی خوردن بعد از مسواک شب',0]],'خواب، تحرک و آب، عادت‌های سالم‌اند.'),
+st('کدام کارها به محیط‌زیست کمک می‌کنند؟',[['♻️','جداکردن زباله‌ی قابل بازیافت',1],['🚰','بستن شیر آب هنگام مسواک',1],['🗑️','انداختن زباله در طبیعت',0],['🌱','کاشتن گل و درخت',1]],'محیط تمیز یعنی آدم‌های سالم‌تر.')]},
+{id:'p',i:'🧩',n:'جورچین تصویری',c:'#e6477d',d:'دو قطعه را پشت‌سرهم لمس کن تا جابه‌جا شوند.',tasks:[
+pz(2,['#c8f0ff','#e6ffd9','🦷🪥✨']),pz(2,['#ffe0b3','#ffc2d1','🍎🥕🍌']),pz(3,['#d9ccff','#b3f5e6','🧼🙌💦']),pz(3,['#ffd8a8','#a8e6ff','⚽🏃👟']),pz(4,['#b8f5c8','#fff1a8','🥦🥛🍊'])]},
+{id:'m',i:'🏙️',n:'نجات شهر تندرستی',c:'#3fae5a',d:'',tasks:[
+st('جعبه‌ی خوراکی سالم مدرسه را بساز.',[['🥪','ساندویچ پنیر و سبزی',1],['🍎','سیب',1],['🍩','دونات شکلاتی',0],['💧','بطری آب',1],['🍬','آب‌نبات',0]],'خوراکی سالم انرژی می‌دهد؛ شیرینی زیاد دندان را خراب می‌کند.'),
+tf('هنگام سرفه باید جلوی دهان را با آرنج یا دستمال بگیریم.',1,'این کار از پخش‌شدن میکروب در کلاس جلوگیری می‌کند.'),
+mc('واکسن چه کاری می‌کند؟',['بدن را برای مقابله با بعضی بیماری‌ها آماده می‌کند','قد را یک شبه بلند می‌کند','جای غذا را می‌گیرد','فقط دردناک است'],0,'واکسن از ما در برابر بعضی بیماری‌ها محافظت می‌کند.'),
+od('هنگام عطسه چه کنیم؟',['دستمال بردار','جلوی دهان و بینی را بگیر','دستمال را در سطل بینداز','دست‌ها را بشوی'],'این چهار کار از انتقال میکروب جلوگیری می‌کند.'),
+mc('برای بازی زیر آفتاب تابستان چه چیزی لازم است؟',['کلاه و آب کافی','لباس خیلی ضخیم','نوشابه‌ی زیاد','هیچ چیز'],0,'کلاه از سر محافظت می‌کند و آب بدن را سیراب نگه می‌دارد.'),
+mc('پوست تنقلات را کجا می‌اندازیم؟',['روی چمن','داخل سطل زباله','زیر نیمکت','داخل جوی آب'],1,'زباله‌ی داخل سطل، پارک را زیبا و سالم نگه می‌دارد.'),
+mc('کودک دبستانی شب‌ها چند ساعت خواب لازم دارد؟',['حدود ۴ ساعت','حدود ۹ تا ۱۱ ساعت','حدود ۱۵ ساعت','فرقی نمی‌کند'],1,'خواب کافی به رشد بدن و یادگیری کمک می‌کند.'),
+st('کدام کارها برای سلامت خانه خوب است؟',[['🪟','باز کردن پنجره برای هوای تازه',1],['🧹','تمیزکردن اتاق',1],['🗑️','نگه‌داشتن زباله در اتاق',0],['🧦','پوشیدن جوراب کثیف',0]],'خانه‌ی تمیز و هوای تازه به سلامت کمک می‌کند.'),
+tf('می‌توانیم گوشت خام و سبزی را روی یک تخته ببریم و تخته را نشوییم.',0,'تخته و چاقو باید شسته شوند تا میکروب‌ها منتقل نشوند.'),
+mc('کدام یک عصرانه‌ی سالم‌تری است؟',['ماست و میوه','چیپس و نوشابه','کیک خامه‌ای زیاد','شکلات زیاد'],0,'ماست و میوه انرژی و ویتامین می‌دهند.'),
+mc('قبل از ورزش بهتر است چه کار کنیم؟',['گرم‌کردن بدن با حرکات آرام','دویدن ناگهانی با تمام توان','خوردن غذای سنگین','نشستن'],0,'گرم‌کردن بدن از آسیب جلوگیری می‌کند.'),
+mc('کودکان در روز چقدر تحرک لازم دارند؟',['حدود یک ساعت یا بیشتر','پنج دقیقه','بیست ساعت','هیچ'],0,'حدود ۶۰ دقیقه تحرک به قلب و استخوان‌ها کمک می‌کند.')]},
+{id:'t',i:'✅',n:'درست یا نادرست؟',c:'#c98a00',d:'جمله‌ها را بخوان و تصمیم بگیر.',tasks:[
+tf('خوردن میوه و سبزی هر روز برای بدن مفید است.',1,'میوه و سبزی ویتامین و فیبر دارند.'),
+tf('می‌توانیم لیوان آب خودمان را با دوستانمان مشترک استفاده کنیم.',0,'لیوان و بطری هر نفر باید جدا باشد.'),
+tf('خواب کافی به رشد بدن و تمرکز کمک می‌کند.',1,'مغز و بدن در خواب استراحت می‌کنند.'),
+tf('نوشابه برای رفع تشنگی از آب بهتر است.',0,'نوشابه قند زیادی دارد؛ آب بهترین انتخاب است.'),
+tf('بعد از بازی در خاک باید دست‌ها را شست.',1,'خاک می‌تواند میکروب داشته باشد.'),
+tf('دستمال کاغذی استفاده‌شده را باید در سطل زباله انداخت.',1,'این کار از پخش‌شدن میکروب جلوگیری می‌کند.'),
+tf('ناراحتی و غصه را باید همیشه پنهان کنیم.',0,'حرف‌زدن با پدر، مادر یا معلم به آرام‌شدن کمک می‌کند.'),
+tf('مسواک زدن فقط وقتی دندان‌درد داریم لازم است.',0,'مسواک زدن هر روز از خرابی دندان پیشگیری می‌کند.')]},
+{id:'f',i:'🏆',n:'چالش قهرمان تندرستی',c:'#c0392b',d:'ترکیبی از همه‌ی مهارت‌های تو. تا آخر برو!',tasks:[
+wd('سلامت','❤️🏃 یعنی بدن و ذهنِ خوب و سرحال.','سلامتی مهم‌ترین دارایی ماست.'),
+mc('کدام مجموعه یک صبحانه‌ی سالم است؟',['نان، پنیر، خیار و شیر','نوشابه و چیپس','کیک و شکلات','فقط آب‌نبات'],0,'صبحانه‌ی سالم انرژی روز را می‌دهد.'),
+tf('ماسک یک‌بارمصرف را می‌شود چند روز پشت‌سرهم استفاده کرد.',0,'ماسک یک‌بارمصرف را باید بعد از استفاده دور انداخت.'),
+fd('🍽️ سفره‌ی غذا',[['🍔','خوردن غذا با دست‌های نشسته',1,'قبل از غذا دست‌ها را بشوی.'],['🥤','نوشیدن آب',0,'درست است؛ آب خوب است.'],['📱','غذا خوردن با عجله و گوشی',1,'آرام غذا بخور و خوب بجو.'],['🍎','خوردن میوه',0,'درست است؛ میوه مفید است.']]),
+od('بعد از بازی در بیرون چه کار کنیم؟',['به خانه برگرد','دست‌ها و صورت را بشوی','لباس کثیف را عوض کن','کمی آب بنوش و استراحت کن'],'این کارها بدن را تمیز و سرحال نگه می‌دارند.'),
+pz(3,['#ffd1dc','#c1f0ff','🏆💪🌟'])]}];
+const ALL=[];SEC.forEach(s=>s.tasks.forEach((t,j)=>{t.id=s.id+j;ALL.push(t)}));
+const MAX=ALL.length*10,P=t=>S.p[t.id]||0,tot=()=>ALL.reduce((a,t)=>a+P(t),0),pct=()=>Math.floor(tot()*100/MAX);
+const PL=[['🏫','مدرسه'],['🏥','بیمارستان'],['🌳','پارک'],['🏠','خانه'],['🍳','آشپزخانه'],['🏟️','مرکز ورزشی']];
+const TIPS=['دست‌هایت را قبل از غذا بشوی!','روزی دو بار مسواک بزن.','آب بنوش و نوشابه را کمتر کن.','هر روز کمی بازی و ورزش کن.','شب‌ها به اندازه‌ی کافی بخواب.','اگر ناراحتی، با یک بزرگ‌تر مهربان حرف بزن.'];
+const FR=[['🐰',0],['🦊',15],['🐼',35],['🦉',55],['🐬',75],['🦄',100]];
+const MED=[['🥉','برنزی',25],['🥈','نقره‌ای',50],['🥇','طلایی',75],['🏆','قهرمان تندرستی',100]];
+const sd=id=>SEC.find(s=>s.id===id).tasks.every(P);
+const AC=[['🚀','اولین قدم',()=>tot()>0],['🔤','استاد کلمات',()=>sd('w')],['🕵️','کارآگاه ماهر',()=>sd('d')],['🧠','دانای سلامت',()=>sd('q')],['🧪','دانشمند تندرستی',()=>sd('l')],['🧩','استاد جورچین',()=>sd('p')],['🏙️','نجات‌دهنده‌ی شهر',()=>sd('m')],['✅','قاضی دقیق',()=>sd('t')],
+['🌟','بی‌نقص (۲۵ مرحله با امتیاز کامل)',()=>ALL.filter(t=>P(t)===10).length>=25,1],['💎','نقطه‌ی کمال',()=>SEC.some(s=>s.tasks.every(t=>P(t)===10)),1],['👑','قهرمان واقعی',()=>pct()===100,1]];
+/* ---------- صدا ---------- */
+let AX,mi=null;
+const ac=()=>{try{AX=AX||new(window.AudioContext||window.webkitAudioContext)();if(AX.state==='suspended')AX.resume()}catch(e){}return AX};
+function tone(f,t,d,v=.15,ty='sine'){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d)}catch(e){}}
+function sfx(k){if(!S.snd)return;if(k===1){tone(660,0,.12);tone(880,.1,.18)}else if(k===0)tone(220,0,.25,.12,'triangle');else[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.14,.3,.18))}
+function music(){clearInterval(mi);mi=null;if(!S.mus||!AX)return;const n=[523,587,659,784,659,587,523,392];let i=0;mi=setInterval(()=>tone(n[i++%8],0,.4,.05,'triangle'),480)}
+/* ---------- رابط ---------- */
+const acts={};
+const view=h=>{$('#app').innerHTML=h;scrollTo(0,0)},fb=h=>{const e=$('#fb');if(e)e.innerHTML=h};
+const top=b=>`<div class="top">${b?'<button class="ic" data-a="menu">🏠</button>':'<span></span>'}<b class="sc">⭐ ${fa(tot())}</b><span><button class="ic" data-a="snd">${S.snd?'🔊':'🔇'}</button><button class="ic" data-a="mus">${S.mus?'🎵':'🔕'}</button><button class="ic" data-a="tm">${S.tm?'⏱️':'⌛'}</button></span></div>`;
+const sync=()=>[['snd',S.snd,'🔊','🔇'],['mus',S.mus,'🎵','🔕'],['tm',S.tm,'⏱️','⌛']].forEach(([a,v,on,off])=>document.querySelectorAll(`[data-a=${a}]`).forEach(b=>b.textContent=v?on:off));
+let tmI=null;const stopT=()=>{clearInterval(tmI);tmI=null};
+function startT(cb){stopT();if(!S.tm)return;let s=20;const u=()=>{const e=$('#tmr');if(e)e.textContent=' ⏱️ '+fa(s)};u();tmI=setInterval(()=>{s--;u();if(s<=0){stopT();cb()}},1000)}
+let run=null,cur=null;
+const frame=h=>top(1)+`<div class="card"><div class="pg"><i style="width:${run.i*100/run.list.length}%"></i></div><p class="sm">${run.title}: مرحله‌ی ${fa(run.i+1)} از ${fa(run.list.length)}<span id="tmr"></span></p>${h}</div>`;
+const nextBtn=()=>`<button class="btn" data-a="next">${run.i>=run.list.length-1?'پایان 🏁':'ادامه ⬅️'}</button>`;
+function menu(){stopT();run=null;const p=pct(),sky=p<25?'🏚️🌫️🏚️':p<50?'🏠🌫️🏠':p<75?'🏡⛅🏫':p<100?'🏙️☀️🌳':'🏙️🌈🏆';
+ view(top(0)+`<div class="hero">${sky}<div class="bubble"><span style="font-size:34px">🧑‍⚕️</span><span>${TIPS[Math.random()*TIPS.length|0]}</span></div></div><h1>ماجراجویی در شهر تندرستی</h1><div class="prog"><i style="width:${p}%"></i></div><p class="sm c">پیشرفت: ${fa(p)}٪ — امتیاز: ${fa(tot())} از ${fa(MAX)}</p><div class="grid">${SEC.map((s,i)=>`<button class="sec" data-a="sec" data-v="${i}" style="--c:${s.c}"><b>${s.i}</b>${s.n}<small>${fa(s.tasks.filter(P).length)} از ${fa(s.tasks.length)}</small></button>`).join('')}</div><div class="card"><p class="sm c">دوستان تندرستی (با پیشرفت تو پیدا می‌شوند)</p><div class="fr">${FR.map(f=>`<span>${p>=f[1]?f[0]:'🔒'}</span>`).join('')}</div></div><button class="btn" data-a="medals">🏅 مدال‌ها و دستاوردها</button><button class="btn alt" data-a="story">📖 داستان شهر</button><p class="sm c">⏱️ زمان‌سنج ۲۰ ثانیه‌ای برای پرسش‌ها اختیاری است.</p>`);chk()}
+function story(){view(top(0)+`<div class="card c"><div class="big">🌫️🏙️</div><h2>ماجرای شهر تندرستی</h2><p style="line-height:2">شهر تندرستی روزی پر از نور و شادی بود. اما عادت‌های ناسالم مثل مِهِ خاکستری روی مدرسه، بیمارستان، پارک و خانه‌ها نشست. دکتر سلامت فقط یک قهرمان کوچک را می‌شناسد: تو! با حل معما و جورچین و انجام مأموریت‌ها، نکته‌های بهداشتی را یاد بگیر و مه را کنار بزن. هرچه جلوتر بروی، دوستان تازه و مدال‌های بیشتری پیدا می‌کنی.</p><button class="btn" data-a="go0">برویم! 🚀</button></div>`)}
+function sec(i){stopT();const s=SEC[i];if(s.id==='m')return city();
+ view(top(1)+`<div class="card"><h2>${s.i} ${s.n}</h2><p class="sm">${s.d}</p><div class="lv">${s.tasks.map((t,j)=>`<button class="lb${P(t)?' d':''}" data-a="go" data-v="${i},${j}">${fa(j+1)}<small>${P(t)>=10?'⭐⭐⭐':P(t)>=7?'⭐⭐':P(t)?'⭐':'☆'}</small></button>`).join('')}</div></div>`)}
+function city(){const s=SEC[5],mp=Math.floor(s.tasks.reduce((a,t)=>a+P(t),0)/1.2);
+ view(top(1)+`<div class="card"><h2>🏙️ مأموریت‌های نجات شهر</h2><div class="prog"><i style="width:${mp}%"></i></div><p class="sm">سلامت شهر: ${fa(mp)}٪. هر مکان دو مأموریت دارد.</p><div class="map">${PL.map((p,k)=>{const a=P(s.tasks[2*k]),b=P(s.tasks[2*k+1]);return`<button class="pl${a&&b?' ok':''}" data-a="pl" data-v="${k}"><b>${p[0]}</b>${p[1]}<small>${a&&b?'✨ سالم شد':'🌫️ نیاز به کمک'}</small><small>${fa((a?1:0)+(b?1:0))} از ۲</small></button>`}).join('')}</div></div>`)}
+function medals(){const p=pct();
+ view(top(1)+`<div class="card"><h2>🏅 مدال‌ها</h2><div class="meds">${MED.map(m=>`<div class="md${p>=m[2]?' on':''}"><b>${m[0]}</b>${m[1]}<br>${fa(m[2])}٪</div>`).join('')}</div><h2 style="margin-top:18px">🎖️ دستاوردها</h2><div class="ach">${AC.map(a=>{const u=a[2]();return`<div class="ac${u?' on':''}"><b>${u||!a[3]?a[0]:'❓'}</b>${u||!a[3]?a[1]:'دستاورد مخفی'}</div>`}).join('')}</div>${S.cel?'<button class="btn" data-a="cel">🎉 جشن قهرمانی</button>':''}<button class="btn warn" data-a="rst">پاک‌کردن پیشرفت</button></div>`)}
+/* ---------- اجرای مرحله‌ها ---------- */
+function start(list,title,si){run={list,title,si,i:0};step()}
+function step(){stopT();if(run.i>=run.list.length)return end();const t=run.list[run.i];({mc:rMC,w:rW,f:rF,s:rS,o:rO,p:rP})[t.k](t)}
+function award(t,p){if(p>P(t)){S.p[t.id]=p;save()}}
+function finish(t,p,m){cur.locked=1;stopT();award(t,p);sfx(1);fb(`<div>${p>=10?'🌟 عالی!':'👏 آفرین!'} ${m||t.e||''} <b>(${fa(p)} امتیاز)</b></div>${nextBtn()}`)}
+function end(){stopT();const s=SEC[run.si],got=run.list.reduce((a,t)=>a+P(t),0),mx=run.list.length*10,r=s.tasks.reduce((a,t)=>a+P(t),0)/(s.tasks.length*10);
+ view(top(1)+`<div class="card c"><div class="big">${got>=mx?'🏆':got>=mx*.6?'🎉':'💪'}</div><h2>پایان: ${run.title}</h2><p>امتیاز این بخش: ${fa(got)} از ${fa(mx)}</p>${s.id==='f'?`<h2>رتبه‌ی تو: ${r>=1?'🏆 قهرمان تندرستی':r>=.7?'🥇 طلایی':r>=.4?'🥈 نقره‌ای':'🥉 برنزی'}</h2>`:''}<button class="btn" data-a="back">بازگشت</button><button class="btn alt" data-a="again">دوباره</button></div>`);chk()}
+function rMC(t){const ix=t.o.map((_,i)=>i);if(!t.ns)shuf(ix);cur={t,locked:0};
+ view(frame(`<h2>${t.q}</h2><div class="opts${t.ns?' two':''}">${ix.map(i=>`<button class="opt" data-a="pick" data-v="${i}">${t.o[i]}</button>`).join('')}</div><div id="fb"></div>`));startT(()=>acts.pick(-1))}
+acts.pick=v=>{if(!cur||cur.locked||cur.t.k!=='mc')return;cur.locked=1;stopT();const t=cur.t,x=+v,ok=x===t.a;
+ document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.v;b.disabled=true;if(i===t.a)b.classList.add('ok');else if(i===x)b.classList.add('bad')});
+ award(t,ok?10:x<0?0:3);sfx(ok?1:0);fb(`<div>${ok?'✅ درسته!':x<0?'⏰ وقت تمام شد!':'🤗 اشکالی ندارد!'} ${t.e}</div>${nextBtn()}`)};
+function rW(t){const a=[...t.w];do shuf(a);while(a.join('')===t.w);cur={t,a,sel:-1,sw:0,locked:0};
+ view(frame(`<h2>این کلمه را بساز</h2><p class="hint">${t.h}</p><div class="letters" id="lt"></div><p class="sm c">دو حرف را پشت‌سرهم لمس کن تا جابه‌جا شوند.</p><div id="fb"></div>`));dw()}
+const dw=()=>{$('#lt').innerHTML=cur.a.map((c,i)=>`<button class="lt${i===cur.sel?' on':''}" data-a="lt" data-v="${i}">${c}</button>`).join('')};
+acts.lt=v=>{if(!cur||cur.locked||cur.t.k!=='w')return;v=+v;if(cur.sel<0)cur.sel=v;else{if(cur.sel!==v){[cur.a[cur.sel],cur.a[v]]=[cur.a[v],cur.a[cur.sel]];cur.sw++}cur.sel=-1}dw();
+ if(cur.a.join('')===cur.t.w){const n=cur.t.w.length;finish(cur.t,cur.sw<=n?10:cur.sw<=2*n?7:5)}};
+function rF(t){cur={t,fnd:0,mist:0,locked:0,need:t.items.filter(x=>x[2]).length};
+ view(frame(`<h2>${t.q}</h2><p class="sm">رفتارهای نادرست را پیدا کن و لمس کن.</p><div class="opts">${t.items.map((x,i)=>`<button class="opt" data-a="fd" data-v="${i}"><b>${x[0]}</b>${x[1]}</button>`).join('')}</div><div id="fb"></div>`))}
+acts.fd=(v,b)=>{if(!cur||cur.locked||cur.t.k!=='f'||b.disabled)return;const x=cur.t.items[+v];b.disabled=true;
+ if(x[2]){cur.fnd++;b.classList.add('ok')}else{cur.mist++;b.classList.add('bad')}
+ if(cur.fnd>=cur.need)finish(cur.t,Math.max(4,10-3*cur.mist),x[3]);else{sfx(x[2]?1:0);fb(`<div>${x[2]?'✅ پیدا کردی! ':'🙂 این درست است. '}${x[3]}</div>`)}};
+function rS(t){cur={t,sel:new Set(),mist:0,locked:0};
+ view(frame(`<h2>${t.q}</h2><div class="opts two">${t.items.map((x,i)=>`<button class="opt" data-a="sl" data-v="${i}"><b>${x[0]}</b>${x[1]}</button>`).join('')}</div><button class="btn" data-a="chk">بررسی ✔️</button><div id="fb"></div>`))}
+acts.sl=(v,b)=>{if(!cur||cur.locked||cur.t.k!=='s')return;const i=+v;cur.sel.has(i)?cur.sel.delete(i):cur.sel.add(i);b.classList.toggle('on')};
+acts.chk=()=>{if(!cur||cur.locked||cur.t.k!=='s')return;const n=cur.t.items.filter((x,i)=>!!x[2]!==cur.sel.has(i)).length;
+ if(!n)finish(cur.t,Math.max(4,10-3*cur.mist));else{cur.mist++;sfx(0);fb(`<div>🤔 هنوز ${fa(n)} مورد درست نیست. دوباره فکر کن!</div>`)}};
+function rO(t){const ix=t.steps.map((_,i)=>i);do shuf(ix);while(ix.every((v,i)=>v===i));cur={t,ix,n:0,mist:0,locked:0};
+ view(frame(`<h2>${t.q}</h2><p class="sm">مراحل را به ترتیب درست لمس کن.</p><ol id="dn"></ol><div class="opts" id="rm"></div><div id="fb"></div>`));dO()}
+const dO=()=>{const{t,ix,n}=cur;$('#dn').innerHTML=t.steps.slice(0,n).map(s=>`<li>${s}</li>`).join('');$('#rm').innerHTML=ix.filter(i=>i>=n).map(i=>`<button class="opt" data-a="or" data-v="${i}">${t.steps[i]}</button>`).join('')};
+acts.or=(v,b)=>{if(!cur||cur.locked||cur.t.k!=='o')return;if(+v===cur.n){cur.n++;sfx(1);dO();if(cur.n===cur.t.steps.length)finish(cur.t,Math.max(4,10-2*cur.mist))}else{cur.mist++;sfx(0);b.classList.add('shk');setTimeout(()=>b.classList.remove('shk'),350)}};
+function rP(t){const N=t.n,c=document.createElement('canvas');c.width=c.height=360;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,360,360);gr.addColorStop(0,t.pic[0]);gr.addColorStop(1,t.pic[1]);g.fillStyle=gr;g.fillRect(0,0,360,360);
+ g.fillStyle='rgba(255,255,255,.55)';[[70,60,50],[300,300,70],[310,70,35],[60,310,40]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+ g.textAlign='center';g.textBaseline='middle';const E=[...t.pic[2]],F='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+ g.font='170px '+F;g.fillText(E[0],180,185);g.font='64px '+F;g.fillText(E[1]||'',72,68);g.fillText(E[2]||'',296,298);
+ let url='';try{url=c.toDataURL('image/jpeg',.8)}catch(e){}
+ const a=[...Array(N*N).keys()];do shuf(a);while(a.every((v,i)=>v===i));cur={t,N,a,sel:-1,sw:0,locked:0};
+ view(frame(`<h2>${t.q}</h2><img class="pv" src="${url}" alt=""><div class="pz" id="pz" style="--u:url(${url});grid-template-columns:repeat(${N},1fr)"></div><div id="fb"></div>`));dP()}
+const dP=()=>{const{N,a,sel}=cur;$('#pz').innerHTML=a.map((p,s)=>`<button class="${s===sel?'on':''}" data-a="pc" data-v="${s}" style="background-size:${N*100}% ${N*100}%;background-position:${(p%N)*100/(N-1)}% ${Math.floor(p/N)*100/(N-1)}%"></button>`).join('')};
+acts.pc=v=>{if(!cur||cur.locked||cur.t.k!=='p')return;v=+v;if(cur.sel<0)cur.sel=v;else{if(cur.sel!==v){[cur.a[cur.sel],cur.a[v]]=[cur.a[v],cur.a[cur.sel]];cur.sw++}cur.sel=-1}dP();
+ if(cur.a.every((p,i)=>p===i))finish(cur.t,cur.sw<=cur.N*cur.N*2?10:7)};
+/* ---------- جشن قهرمانی ---------- */
+function confetti(){const c=$('#fx'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const Q=Array.from({length:150},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*4,r:5+Math.random()*6,c:`hsl(${Math.random()*360},90%,58%)`,s:Math.random()*6}));let f=0;
+ (function L(){g.clearRect(0,0,c.width,c.height);Q.forEach(p=>{p.y+=p.v;if(p.y>c.height)p.y=-10;p.x+=Math.sin((p.y+p.s)/20)*2;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++f<420)requestAnimationFrame(L);else g.clearRect(0,0,c.width,c.height)})()}
+function celebrate(){S.cel=1;save();sfx(2);confetti();if($('.cel'))return;const d=document.createElement('div');d.className='cel';
+ d.innerHTML=`<div class="rays"></div><div class="tro">🏆</div><h1>قهرمان تندرستی!</h1><p style="line-height:2;font-size:18px">امتیاز نهایی: ${fa(tot())} از ${fa(MAX)}<br>تکمیل بازی: ${fa(pct())}٪</p><button class="btn" data-a="clr">ادامه</button>`;document.body.appendChild(d)}
+const chk=()=>{if(pct()===100&&!S.cel)celebrate()};
+/* ---------- رویدادها ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=acts[b.dataset.a];if(f)try{f(b.dataset.v,b)}catch(x){console.error(x)}});
+acts.menu=()=>menu();acts.sec=v=>sec(+v);acts.story=story;acts.medals=medals;acts.cel=celebrate;
+acts.go0=()=>{S.seen=1;save();menu()};
+acts.go=v=>{const[i,j]=v.split(',').map(Number);start(SEC[i].tasks.slice(j),SEC[i].n,i)};
+acts.pl=v=>{const k=+v;start(SEC[5].tasks.slice(2*k,2*k+2),PL[k][1],5)};
+acts.next=()=>{if(run){run.i++;step()}};
+acts.back=()=>run&&run.si===5?city():sec(run?run.si:0);
+acts.again=()=>run&&start(run.list,run.title,run.si);
+acts.clr=()=>{const d=$('.cel');if(d)d.remove()};
+acts.snd=()=>{S.snd^=1;save();sync()};acts.mus=()=>{S.mus^=1;save();music();sync()};acts.tm=()=>{S.tm^=1;save();stopT();sync()};
+acts.rst=(v,b)=>{if(b.dataset.s){S={p:{},snd:S.snd,mus:S.mus,tm:S.tm,cel:0,seen:1};save();menu()}else{b.dataset.s=1;b.textContent='مطمئنی؟ دوباره لمس کن'}};
+document.addEventListener('pointerdown',()=>{ac();music()},{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(mi);mi=null}else music()});
+try{S.seen?menu():story()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">خطایی رخ داد. صفحه را دوباره باز کنید.</p>');console.error(e)}
+</script></body></html>
